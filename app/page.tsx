@@ -17,7 +17,7 @@ const publications = [
     title: "Learning to Defer: A Survey",
     authors:
       "Joshua Strong, Emma Sun, Harry Rogers, Helen Higham, and J. Alison Noble",
-    venue: "ACM Computing Surveys",
+    venue: "Under review",
     href: "https://doi.org/10.5281/zenodo.17843044",
   },
   {
