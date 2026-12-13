@@ -8,7 +8,7 @@ const publications = [
     title:
       "Coherent Hierarchical Multi-Label Learning to Defer for Medical Imaging",
     authors:
-      "Joshua Strong, Pramit Saha, Emma Sun, Helen Higham, and J. Alison Noble",
+      "Joshua Strong, Emma Sun, Pramit Saha, Helen Higham, and J. Alison Noble",
     venue: "Advances in Neural Information Processing Systems (NeurIPS)",
     href: "https://arxiv.org/abs/2605.02734",
   },
