@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "../../site-header";
 import { CHL2DPost } from "../chl2d-post";
+import { GuidedDeferralPost } from "../guided-deferral-post";
 import { L2DIntroPost } from "../l2d-intro";
 import {
-  GuidedDeferralPost,
   HealthcareReviewPost,
   IdentityFreePost,
   L2DSurveyPost,

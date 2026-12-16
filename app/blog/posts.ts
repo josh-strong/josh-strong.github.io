@@ -190,35 +190,14 @@ export const blogPosts: BlogPost[] = [
     slug: "guided-deferral-with-language-models",
     title: "Guided deferral with language models",
     description:
-      "A system that does more than say “ask a human”: it passes uncertain cases on with useful, targeted guidance.",
+      "When a language model asks someone to check a finding in a radiology report, what should it show them?",
     label: "Publication note",
     year: "2025",
     readTime: "6 min read",
-    paperUrl: "https://doi.org/10.1609/aaai.v39i27.35063",
-    paperLabel: "Read the AAAI paper",
-    sections: [
-      {
-        heading: "Deferral should help the recipient",
-        paragraphs: [
-          "In high-stakes settings, a system should not always force an answer. But a bare deferral—effectively, “I do not know”—leaves the human to begin again. Guided deferral asks whether the model can make the handover more useful by communicating relevant information alongside it.",
-          "Our system uses an open-source language model to parse medical reports for disorder classification. When it is uncertain, it can defer the prediction and provide intelligent guidance to the person taking over the case.",
-        ],
-      },
-      {
-        heading: "Building for a healthcare setting",
-        paragraphs: [
-          "The work is motivated by two barriers to using large language models in healthcare: hallucination in critical decisions and reliance on proprietary services where data privacy is strict. We therefore focus on efficient, effective open-source models and on a workflow that combines human and model strengths instead of treating automation as the only objective.",
-          "A pilot study demonstrates the proposed system in practice. The paper also examines calibration under class imbalance, where standard summary metrics can hide poor behaviour, and introduces Imbalanced Expected Calibration Error as a simple alternative.",
-        ],
-      },
-      {
-        heading: "From rejection to collaboration",
-        paragraphs: [
-          "The central idea is that deferral can be a constructive interaction rather than a failure state. A well-designed handover should make the model's limits visible and reduce the effort required for a person to continue the decision process.",
-          "That changes how we think about trustworthy AI: reliability is not only the accuracy of autonomous outputs, but also the quality of the system's behaviour when autonomous prediction is not appropriate.",
-        ],
-      },
-    ],
+    paperUrl: "https://ojs.aaai.org/index.php/AAAI/article/view/35063",
+    paperLabel: "Read the AAAI-25 paper",
+    // GuidedDeferralPost supplies the full article, including the explorer.
+    sections: [],
   },
 ];
 

@@ -257,12 +257,26 @@ test("renders a blog index and individual publication notes", async () => {
   );
   assert.equal(guidedResponse.status, 200);
   const guidedHtml = await guidedResponse.text();
-  assert.match(guidedHtml, /A handover should carry something useful/i);
+
+  const deck = /When a language model asks someone to check a finding in a radiology report, what should it show them\?/;
+  assert.match(indexHtml, deck);
+  assert.match(guidedHtml, deck);
+  assert.match(guidedHtml, /Top reason against/);
+  assert.match(guidedHtml, /There is no mention of foraminal stenosis/);
+  assert.match(guidedHtml, /What the reader saw[\s\S]*Which 30 questions\?/);
+  assert.match(guidedHtml, /18 yes\/no questions per/);
+  assert.match(guidedHtml, /540 predictions\s+in the\s+test set/);
+  assert.match(guidedHtml, /aaai-2025-poster\.jpg/i);
   assert.match(guidedHtml, /guided-deferral-system\.png/i);
   assert.match(guidedHtml, /guided-pilot-result\.png/i);
-  assert.match(guidedHtml, /Calibration under imbalance/i);
+  assert.match(guidedHtml, /Tulu V2 DPO/i);
+  assert.match(guidedHtml, /ojs\.aaai\.org\/index\.php\/AAAI\/article\/view\/35063/);
+  assert.doesNotMatch(guidedHtml, /Guided_Defer_LLM|GPT-4|GPT-3\.5|93\.87/);
+  assert.match(guidedHtml, /Interactive Imbalanced ECE calibration explorer/i);
   assert.match(guidedHtml, /20 \/ 20/);
-  assert.match(guidedHtml, /What this does—and does not—show/i);
+  assert.match(guidedHtml, /Synthetic examples/);
+  assert.match(guidedHtml, /guided-gamma-slider/);
+  assert.match(guidedHtml, /What did the explanation add\?/);
 });
 
 test("styles the notebook-based learning-to-defer article", async () => {
