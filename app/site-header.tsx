@@ -19,7 +19,7 @@ export function SiteHeader({ active = "home" }: SiteHeaderProps) {
             </Link>
             <Link href="/#research">Research</Link>
             <Link href="/#publications">Publications</Link>
-            <Link href="/#cv">CV</Link>
+            <Link href="/#mentoring">Mentoring</Link>
             <Link className={active === "blog" ? "active" : undefined} href="/blog">
               Blogs
             </Link>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { SiGooglescholar } from "react-icons/si";
 import { SiteHeader } from "./site-header";
@@ -50,7 +51,7 @@ const publicationYears = [
   ...new Set(publications.map((publication) => publication.year)),
 ];
 
-const researchAreas = [
+const researchAreas: { number: string; title: string; text: ReactNode }[] = [
   {
     number: "01",
     title: "Human-AI collaboration",
@@ -64,27 +65,18 @@ const researchAreas = [
   {
     number: "03",
     title: "Applied clinical data science",
-    text: "My work is grounded in practical healthcare settings, including experience working on national-scale forecasting systems and machine learning deployment at NHS England.",
-  },
-];
-
-const education = [
-  {
-    dates: "2022-present",
-    institution: "University of Oxford",
-    qualification: "DPhil in Engineering Science",
-    detail:
-      "Thesis: Human AI Collaboration in Healthcare. Supervised by Professor Alison Noble CBE FRS FREng FIET and Professor Helen Higham. Fully funded EPSRC Studentship.",
-  },
-  {
-    dates: "2019-2020",
-    institution: "University College London",
-    qualification: "MSc in Data Science, Distinction",
-  },
-  {
-    dates: "2015-2018",
-    institution: "University of York",
-    qualification: "BSc (Hons) in Mathematics, First Class",
+    text: (
+      <>
+        My work is grounded in practical healthcare settings, spanning
+        national-scale forecasting and machine learning deployment at NHS
+        England and my affiliation with{" "}
+        <a href="https://www.shaipe.co.uk/">SHAIPE</a> (Safer Healthcare AI
+        through Psychology and Ergonomics)—whose website I also built. I enjoy
+        collaborating with clinicians, human factors experts, and psychologists
+        with the end goal of building practical AI that benefits everyone in the
+        workflow, not just patients.
+      </>
+    ),
   },
 ];
 
@@ -193,50 +185,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="cv" className="content-section">
-          <h2>CV</h2>
-
-          <div className="cv-group">
-            <h3 className="subheading">Experience</h3>
-            <article className="cv-entry">
-              <div>
-                <strong>Data Scientist</strong>
-                <p className="institution">NHS England</p>
-              </div>
-              <time>2020–2022</time>
-              <p className="cv-detail">
-                Worked on a Bayesian hierarchical early warning system for
-                national COVID forecasting, contributed to machine learning
-                products from data preparation to deployment, and mentored
-                junior analysts and MSc researchers.
-              </p>
-            </article>
-          </div>
-
-          <div className="cv-group">
-            <h3 className="subheading">Education</h3>
-            {education.map((item) => (
-              <article className="cv-entry" key={item.institution}>
-                <div>
-                  <strong>{item.qualification}</strong>
-                  <p className="institution">{item.institution}</p>
-                </div>
-                <time>{item.dates.replace("-", "–")}</time>
-                {item.detail && <p className="cv-detail">{item.detail}</p>}
-              </article>
-            ))}
-          </div>
-
-          <div className="cv-group">
-            <h3 className="subheading">Teaching &amp; service</h3>
-            <p>
-              Graduate Teaching Assistant for group-based AI projects on
-              doctoral training programmes and international visits.
-            </p>
-            <p>
-              Reviewer for NeurIPS 2024, ICML 2024, and ICLR 2025.
-            </p>
-          </div>
+        <section id="mentoring" className="content-section mentoring-section">
+          <h2>Tutoring &amp; mentoring</h2>
+          <p>
+            I offer tutoring and mentoring for undergraduate and master&apos;s
+            students studying—or applying to—data science, AI, and
+            healthcare-related programmes.
+          </p>
+          <p>
+            Whether you are looking for academic support, guidance on projects
+            or dissertations, or advice on applications, please{" "}
+            <a href="https://www.linkedin.com/in/josh-strong/">
+              reach out on LinkedIn
+            </a>{" "}
+            if you are interested.
+          </p>
         </section>
 
         <section id="contact" className="content-section contact-section">

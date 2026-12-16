@@ -61,6 +61,20 @@ test("server-renders Joshua Strong's academic website", async () => {
   assert.match(html, /data-icon="github"/);
   assert.match(html, /data-icon="linkedin"/);
   assert.match(html, /data-theme-toggle="true"/);
+  assert.match(html, /href="\/#mentoring">Mentoring<\/a>/);
+  assert.doesNotMatch(html, /href="\/#cv"|id="cv"|<h2>CV<\/h2>/i);
+  assert.match(html, /href="https:\/\/www\.shaipe\.co\.uk\/">SHAIPE<\/a>/);
+  assert.match(html, /website I also built/i);
+  assert.match(
+    html,
+    /clinicians, human factors experts, and psychologists[\s\S]*everyone in the workflow, not just patients/i,
+  );
+  assert.match(html, /id="mentoring"/);
+  assert.match(html, /<h2>Tutoring &amp; mentoring<\/h2>/);
+  assert.match(
+    html,
+    /undergraduate and master(?:&#x27;|')s students studying—or applying to—data science, AI, and healthcare-related programmes/i,
+  );
   assert.match(html, /href="\/blog">Blogs<\/a>/);
   assert.match(html, /Toggle light and dark mode/);
   assert.match(
