@@ -120,97 +120,22 @@ test("supports system-aware light and dark themes with responsive guardrails", a
   assert.match(layout, /\/og-dark\.png/);
 });
 
-test("renders a blog index and individual publication notes", async () => {
+test("renders the CHL2D and guided deferral blog posts while hiding the rest", async () => {
   const indexResponse = await render("/blog");
   assert.equal(indexResponse.status, 200);
   const indexHtml = await indexResponse.text();
 
   assert.match(indexHtml, /<title>Blogs \| Joshua Strong<\/title>/i);
   assert.match(indexHtml, /<h1>Blogs<\/h1>/i);
-  assert.match(
-    indexHtml,
-    /Learning to defer in practice: A retrospective example with real chest X-rays and human annotations/i,
-  );
-  assert.match(indexHtml, /Behind the papers/i);
+  assert.match(indexHtml, /Coherent hierarchical learning to defer/i);
   assert.match(indexHtml, /\/blog\/coherent-hierarchical-learning-to-defer/);
+  assert.match(indexHtml, /Behind the papers/i);
+  assert.match(indexHtml, /Guided deferral with language models/i);
   assert.match(indexHtml, /\/blog\/guided-deferral-with-language-models/);
-
-  const introResponse = await render(
-    "/blog/introduction-to-learning-to-defer",
-  );
-  assert.equal(introResponse.status, 200);
-  const introHtml = await introResponse.text();
-
-  assert.match(
-    introHtml,
-    /Learning to defer in practice: A retrospective example with real chest X-rays and human annotations/i,
-  );
-  assert.match(introHtml, /What this example demonstrates/i);
-  assert.match(introHtml, /How deferral helps/i);
-  assert.match(introHtml, /The one-vs-all deferral loss/i);
-  assert.match(introHtml, /Equation[\s\S]{0,40}\(8\)/i);
-  assert.match(introHtml, /class="katex"/);
-  assert.match(introHtml, /ψ/);
-  assert.match(introHtml, /BCELogit/);
-  assert.match(introHtml, /hard rejector/i);
-  assert.match(introHtml, /class="code-block/);
-  assert.match(introHtml, /class="code-block python-code"/);
-  assert.match(introHtml, /class="code-token-comment"/);
-  assert.match(introHtml, /class="code-token-keyword"/);
-  assert.match(introHtml, /class="code-token-function"/);
-  assert.match(introHtml, /class="code-token-number"/);
-  assert.match(introHtml, /Keep the image features; discard ResNet&#x27;s original classifier/);
-  assert.match(introHtml, /The defer logit learns when this expert is correct/);
-  assert.match(introHtml, /Output shape: \[batch, findings, 3\]/);
-  assert.match(introHtml, /multilabel-l2d-architecture\.png/);
-  assert.match(introHtml, /Multi-label OvA-L2D architecture/i);
-  assert.match(introHtml, /class="architecture-figure"/);
-  assert.match(introHtml, /<h2>Three ways to decide when to ask a human<\/h2>/i);
-  assert.match(introHtml, /l2d-ova-vs-confidence-random\.png/);
-  assert.match(introHtml, /200 independent random orderings/i);
-  assert.match(introHtml, /same classifier/i);
-  assert.match(introHtml, /Where OvA fits historically/);
-  assert.match(introHtml, /Consistent Estimators for Learning to Defer to an Expert/);
-  assert.match(introHtml, /proceedings\.mlr\.press\/v119\/mozannar20b\.html/);
-  assert.match(introHtml, /not calibrated with respect to expert correctness/i);
-  assert.match(introHtml, /preserve it while making/i);
-  assert.match(introHtml, /personal favourite of mine/i);
-  assert.match(introHtml, /proceedings\.mlr\.press\/v162\/verma22c\.html/);
-  assert.match(introHtml, /Deep Residual Learning for Image Recognition/);
-  assert.match(
-    introHtml,
-    /openaccess\.thecvf\.com\/content_cvpr_2016\/html\/He_Deep_Residual_Learning_CVPR_2016_paper\.html/,
-  );
-  assert.match(introHtml, /doi\.org\/10\.1038\/s41597-022-01498-w/);
-  assert.doesNotMatch(introHtml, /class="post-facts"|Experiment summary/);
-  assert.doesNotMatch(introHtml, /R9-annotated images|held-out test images/);
-  assert.match(introHtml, /0\.8707/);
-  assert.match(introHtml, /0\.8543/);
-  assert.match(introHtml, /0\.8402/);
-  assert.match(introHtml, /<h2>Limitations<\/h2>/i);
-  assert.match(introHtml, /agreement between only two/i);
-  assert.match(introHtml, /coherent-hierarchical-learning-to-defer/);
-  assert.match(introHtml, /single, fixed expert/i);
-  assert.match(introHtml, /prospective clinical evaluation/i);
-  assert.match(introHtml, /<h2>Conclusion<\/h2>/i);
-  assert.match(introHtml, /allocating responsibility, not/i);
-  assert.doesNotMatch(introHtml, /CE-L2D/);
-
-  const postResponse = await render(
-    "/blog/identity-free-deferral",
-  );
-  assert.equal(postResponse.status, 200);
-  const postHtml = await postResponse.text();
-
-  assert.match(postHtml, /<h1>Deferring to experts the model has never met<\/h1>/i);
-  assert.match(postHtml, /A competence profile, not an identity/i);
-  assert.match(postHtml, /ifd-expert-shift\.png/i);
-  assert.match(postHtml, /ifd-context-scaling\.png/i);
-  assert.match(postHtml, /class="katex"/i);
-  assert.match(postHtml, /Annotation efficiency matters/i);
-  assert.match(postHtml, /Read the ICLR paper/i);
-  assert.match(postHtml, /proceedings\.iclr\.cc/);
-  assert.match(postHtml, /href="\/blog"[^>]*>Blogs<\/a>/);
+  assert.doesNotMatch(indexHtml, /\/blog\/introduction-to-learning-to-defer/);
+  assert.doesNotMatch(indexHtml, /\/blog\/learning-to-defer-a-survey/);
+  assert.doesNotMatch(indexHtml, /\/blog\/human-ai-collaboration-in-healthcare/);
+  assert.doesNotMatch(indexHtml, /\/blog\/identity-free-deferral/);
 
   const chl2dResponse = await render(
     "/blog/coherent-hierarchical-learning-to-defer",
@@ -229,28 +154,7 @@ test("renders a blog index and individual publication notes", async () => {
   assert.match(chl2dHtml, /chl2d-system-f1\.png/i);
   assert.match(chl2dHtml, /chl2d-incoherence-rate\.png/i);
   assert.match(chl2dHtml, /Read the paper on arXiv/i);
-
-  const surveyResponse = await render("/blog/learning-to-defer-a-survey");
-  assert.equal(surveyResponse.status, 200);
-  const surveyHtml = await surveyResponse.text();
-  assert.match(surveyHtml, /Four branches, one decision problem/i);
-  assert.match(surveyHtml, /l2d-survey-taxonomy\.png/i);
-  assert.match(surveyHtml, /One-stage learning/i);
-  assert.match(surveyHtml, /Two-stage learning/i);
-  assert.match(surveyHtml, /Post-hoc fine-tuning/i);
-  assert.match(surveyHtml, /Before choosing a loss/i);
-
-  const reviewResponse = await render(
-    "/blog/human-ai-collaboration-in-healthcare",
-  );
-  assert.equal(reviewResponse.status, 200);
-  const reviewHtml = await reviewResponse.text();
-  assert.match(reviewHtml, /The evidence is about teams, not tools/i);
-  assert.match(reviewHtml, /17,463/);
-  assert.match(reviewHtml, /haic-study-map\.png/i);
-  assert.match(reviewHtml, /haic-trust-evidence\.png/i);
-  assert.match(reviewHtml, /Trust is not the same as reliance/i);
-  assert.match(reviewHtml, /Human oversight is not a safety property/i);
+  assert.match(chl2dHtml, /href="\/blog"[^>]*>Blogs<\/a>/);
 
   const guidedResponse = await render(
     "/blog/guided-deferral-with-language-models",
@@ -277,6 +181,16 @@ test("renders a blog index and individual publication notes", async () => {
   assert.match(guidedHtml, /Synthetic examples/);
   assert.match(guidedHtml, /guided-gamma-slider/);
   assert.match(guidedHtml, /What did the explanation add\?/);
+
+  for (const hiddenSlug of [
+    "introduction-to-learning-to-defer",
+    "learning-to-defer-a-survey",
+    "human-ai-collaboration-in-healthcare",
+    "identity-free-deferral",
+  ]) {
+    const hiddenResponse = await render(`/blog/${hiddenSlug}`);
+    assert.equal(hiddenResponse.status, 404);
+  }
 });
 
 test("styles the notebook-based learning-to-defer article", async () => {

@@ -486,6 +486,10 @@ p {
   padding-top: 54px;
 }
 
+.blog-main {
+  padding-bottom: 54px;
+}
+
 .blog-intro {
   max-width: 600px;
   margin-bottom: 34px;

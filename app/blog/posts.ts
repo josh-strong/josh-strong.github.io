@@ -10,14 +10,16 @@ export type BlogPost = {
   label: string;
   year: string;
   readTime: string;
+  hidden?: boolean;
   paperUrl?: string;
   paperLabel?: string;
   sections: BlogSection[];
 };
 
-export const blogPosts: BlogPost[] = [
+export const allBlogPosts: BlogPost[] = [
   {
     slug: "introduction-to-learning-to-defer",
+    hidden: true,
     title:
       "Learning to defer in practice: A retrospective example with real chest X-rays and human annotations",
     description:
@@ -85,6 +87,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "learning-to-defer-a-survey",
+    hidden: true,
     title: "Learning to defer: a map of the field",
     description:
       "A reader's guide to a fast-growing literature, from core training frameworks to the practical constraints of human–AI systems.",
@@ -119,6 +122,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "human-ai-collaboration-in-healthcare",
+    hidden: true,
     title: "What the evidence says about human–AI collaboration in healthcare",
     description:
       "A scoping review of 140 empirical studies—and why team performance depends on far more than an algorithm's accuracy.",
@@ -153,6 +157,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "identity-free-deferral",
+    hidden: true,
     title: "Deferring to experts the model has never met",
     description:
       "Why expert identity can become a shortcut, and how an identity-free architecture adapts from only a small context set.",
@@ -200,6 +205,10 @@ export const blogPosts: BlogPost[] = [
     sections: [],
   },
 ];
+
+export const blogPosts: BlogPost[] = allBlogPosts.filter(
+  (post) => !post.hidden,
+);
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);

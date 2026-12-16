@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndex() {
-  const [primer, ...publicationNotes] = blogPosts;
+  const [featured, ...archivePosts] = blogPosts;
 
   return (
     <>
@@ -25,34 +25,42 @@ export default function BlogIndex() {
           </p>
         </header>
 
-        <Link className="featured-post" href={`/blog/${primer.slug}`}>
-          <div className="post-meta">
-            <span>{primer.label}</span>
-            <span>{primer.readTime}</span>
-          </div>
-          <h2>{primer.title}</h2>
-          <p>{primer.description}</p>
-          <span className="read-more">Start here <span aria-hidden="true">→</span></span>
-        </Link>
+        {featured && (
+          <Link className="featured-post" href={`/blog/${featured.slug}`}>
+            <div className="post-meta">
+              <span>{featured.label}</span>
+              <span>{featured.year}</span>
+              <span>{featured.readTime}</span>
+            </div>
+            <h2>{featured.title}</h2>
+            <p>{featured.description}</p>
+            <span className="read-more">
+              {featured.label === "Primer" ? "Start here" : "Read note"}{" "}
+              <span aria-hidden="true">→</span>
+            </span>
+          </Link>
+        )}
 
-        <section className="blog-archive" aria-labelledby="publication-notes">
-          <h2 id="publication-notes">Behind the papers</h2>
-          <div className="blog-list">
-            {publicationNotes.map((post) => (
-              <article className="blog-card" key={post.slug}>
-                <Link href={`/blog/${post.slug}`}>
-                  <div className="post-meta">
-                    <span>{post.year}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <h3>{post.title}</h3>
-                  <p>{post.description}</p>
-                  <span className="read-more">Read note <span aria-hidden="true">→</span></span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
+        {archivePosts.length > 0 && (
+          <section className="blog-archive" aria-labelledby="publication-notes">
+            <h2 id="publication-notes">Behind the papers</h2>
+            <div className="blog-list">
+              {archivePosts.map((post) => (
+                <article className="blog-card" key={post.slug}>
+                  <Link href={`/blog/${post.slug}`}>
+                    <div className="post-meta">
+                      <span>{post.year}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                    <span className="read-more">Read note <span aria-hidden="true">→</span></span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <footer>
         <span>© {new Date().getFullYear()} Joshua Strong</span>
